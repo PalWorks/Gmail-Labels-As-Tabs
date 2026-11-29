@@ -69,6 +69,15 @@ SEND=1 bash test/live.sh   # the same, plus ONE real email to support@palworks.a
 call times out after 8 seconds and answers `504`. On a machine whose DNS
 still caches the name as missing, pin it: `RESOLVE=$(dig +short gmail-tabs-contact.palworks.ai @1.1.1.1 | head -1) bash test/live.sh`.
 
+## Feedback counter (2026-11-30)
+
+After a contact message or an uninstall survey is delivered, the Worker writes one key to the
+shared `palworks-feedback-log` KV namespace (binding `FEEDBACK_LOG`):
+`gmail-tabs/contact/<time>/<random>` or `gmail-tabs/uninstall/<time>/<random>`. Never the message,
+the reason, the name, the address or any attachment. The PalWorks ops dashboard reads these keys
+with a read-only token. Best-effort and after the reply, so it cannot change what the visitor
+sees; keys expire after 400 days. Refusals and honeypot hits are not counted.
+
 ## Rotating a secret
 
 ```bash

@@ -60,6 +60,29 @@ export interface Env {
   DAILY_GLOBAL: string;
   COUNTERS: KVNamespace;
   BURST?: { limit: (o: { key: string }) => Promise<{ success: boolean }> };
+  /** Shared PalWorks feedback counter (palworks-feedback-log); optional, see countFeedback(). */
+  FEEDBACK_LOG?: KVNamespace;
+}
+
+/** Names this Worker's submissions in the shared palworks-feedback-log namespace. */
+const FEEDBACK_PRODUCT = 'gmail-tabs';
+
+/**
+ * Feedback counter for the PalWorks ops dashboard (added 2026-11-30). After a submission has
+ * been delivered, it writes one KV key naming the product, the kind and the time, never the
+ * message, the reply address or the diagnostics. Best-effort by design: with no binding it does
+ * nothing, a failed write is swallowed, and the write finishes after the response through
+ * waitUntil, so it can never change what the person submitting sees. Keys expire after 400 days.
+ */
+function countFeedback(env: Env, ctx: { waitUntil(p: Promise<unknown>): void } | undefined, kind: string): void {
+  try {
+    if (!env || !env.FEEDBACK_LOG) return;
+    const key = `${FEEDBACK_PRODUCT}/${kind}/${new Date().toISOString()}/${crypto.randomUUID().slice(0, 8)}`;
+    const write = env.FEEDBACK_LOG.put(key, '1', { expirationTtl: 400 * 86400 }).catch(() => {});
+    if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(write);
+  } catch {
+    // never let the counter affect the reply
+  }
 }
 
 function cors(origin: string | null): Record<string, string> {
@@ -197,7 +220,7 @@ async function readForm(request: Request, origin: string | null, maxBytes: numbe
   }
 }
 
-async function handleContact(request: Request, env: Env, origin: string | null): Promise<Response> {
+async function handleContact(request: Request, env: Env, origin: string | null, ctx?: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
   const form = await readForm(request, origin, LIMITS.requestBytes, 'That is too large to send. Attachments can add up to 10 MB.');
   if (form instanceof Response) return form;
 
@@ -222,16 +245,18 @@ async function handleContact(request: Request, env: Env, origin: string | null):
 
   const country = request.headers.get('cf-ipcountry') || 'unknown';
   const mail = buildEmail(checked.fields, { country, files: files.files });
-  return send(
+  const res = await send(
     env,
     origin,
     mail,
     checked.fields.email,
     files.files.map((f) => ({ filename: f.filename, content: toBase64(f.bytes) }))
   );
+  if (res.status === 200) countFeedback(env, ctx, 'contact');
+  return res;
 }
 
-async function handleUninstall(request: Request, env: Env, origin: string | null): Promise<Response> {
+async function handleUninstall(request: Request, env: Env, origin: string | null, ctx?: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
   const form = await readForm(request, origin, UNINSTALL_LIMITS.requestBytes, 'That is too long to send.');
   if (form instanceof Response) return form;
   if (String(form.get('website') || '').trim()) return json({ ok: true }, 200, origin);
@@ -245,11 +270,13 @@ async function handleUninstall(request: Request, env: Env, origin: string | null
   if (refused) return refused;
 
   const country = request.headers.get('cf-ipcountry') || 'unknown';
-  return send(env, origin, buildUninstallEmail(checked.fields, { country }), checked.fields.email);
+  const res = await send(env, origin, buildUninstallEmail(checked.fields, { country }), checked.fields.email);
+  if (res.status === 200) countFeedback(env, ctx, 'uninstall');
+  return res;
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(request.url);
     const origin = request.headers.get('origin');
 
@@ -267,8 +294,8 @@ export default {
         return json({ challenge: await issueChallenge(env.CHALLENGE_SECRET) }, 200, origin);
       }
       if (request.method !== 'POST') return json({ error: 'Method not allowed' }, 405, origin);
-      if (url.pathname === '/v1/uninstall') return await handleUninstall(request, env, origin);
-      return await handleContact(request, env, origin);
+      if (url.pathname === '/v1/uninstall') return await handleUninstall(request, env, origin, ctx);
+      return await handleContact(request, env, origin, ctx);
     } catch {
       return json({ error: 'Something went wrong on our side. Write to us by email instead.' }, 500, origin);
     }
