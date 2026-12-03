@@ -90,6 +90,13 @@ The uninstall survey on [/uninstalled/](pages/Uninstalled.tsx) uses the same Wor
 (`POST /v1/uninstall`) and the same defences; only the reason is required. Added
 2026-11-26T08:00:54+00:00 for extension 1.9.0, replacing a Tally form.
 
+From extension 1.10.0 the uninstall link carries the user's Gmail address after `#e=`, so
+the optional email field starts filled in (extension ADR-039). The first script in
+`index.html`, ahead of the Google tag and Clarity, takes it out of the address bar and keeps
+it in memory for `/uninstalled/` only; the field is masked from Clarity
+(`data-clarity-mask`). Checked in a headless browser: no request to Google Analytics, Clarity
+or Bing carried the address. Updated 2026-12-03T12:27:43+00:00.
+
 ## Pages written for questions people ask
 
 Besides the homepage, two guides exist because they answer the questions people put to

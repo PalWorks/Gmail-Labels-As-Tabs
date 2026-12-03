@@ -7,7 +7,7 @@ import { DocPage } from '../components/DocPage';
 // SECURITY.md and DECISIONS.md in the extension repository, and the version
 // and date are updated by hand so the page never claims to be fresher than
 // the last time somebody actually read it.
-const LAST_UPDATED = '26 November 2026';
+const LAST_UPDATED = '3 December 2026';
 const COVERS_VERSION = '1.9.0';
 
 export const Privacy: React.FC = () => (
@@ -80,7 +80,8 @@ export const Privacy: React.FC = () => (
             <p>
               <strong>a. Feedback you choose to send.</strong> If you fill in the Support &amp;
               Feedback form inside the extension and press Send, we receive your message, the
-              category you picked, and the reply address only if you typed one. A tick box, on by
+              category you picked, and the reply address if you leave one in. From version 1.10.0
+              the reply field starts with your Gmail address; clear it to send without one. A tick box, on by
               default and clearly labelled, also attaches the extension version, your browser build,
               and the number of tabs, rules and accounts you have. Never label names, tab names,
               contacts or mail. Untick the box and none of that is attached. It is sent to our own
@@ -99,8 +100,13 @@ export const Privacy: React.FC = () => (
               extension, Chrome opens a page on this website,{' '}
               <Link to="/uninstalled/">/uninstalled/</Link>, with one optional question: why you
               left. The extension sends nothing itself. Chrome navigates you to the page, and its
-              address carries the extension version and nothing else: no email address, no settings,
-              no identifier. Closing the tab sends nothing. If you answer, your choice, any words you
+              address carries the extension version. From version 1.10.0 it also carries your Gmail
+              address after a <code>#</code>, which browsers never send to a server, so the
+              optional reply field is filled in for you. The first thing the page does, before
+              Google Analytics or Clarity load, is take it out of the address bar, so neither of
+              them sees it, and the field is masked from Clarity's recordings. No settings and no
+              identifier travel either way. Clear the field if you would rather not hear back.
+              Closing the tab sends nothing. If you answer, your choice, any words you
               add and the address you give, if you give one, go through the same relay as this
               site's contact form (section 7) to our support mailbox, and nowhere else. Version
               1.8.1 and earlier opened a form hosted by Tally at <code>tally.so</code> instead,

@@ -5,6 +5,27 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!--
+    The extension's uninstall link carries the user's Gmail address after
+    "#e=", so the uninstall page's optional reply field can be filled in
+    (extension ADR-039). Browsers never send the part after "#" to a server.
+    This runs first, before the Google tag and Clarity, and takes it out of
+    the address bar, so neither ever sees it. Only /uninstalled/ keeps the
+    value, in memory, for the form; anywhere else it is just removed.
+  -->
+  <script>
+    (function () {
+      var h = location.hash;
+      if (h.indexOf('#e=') !== 0) return;
+      try {
+        if (/\/uninstalled\/?$/.test(location.pathname)) {
+          var v = decodeURIComponent(h.slice(3));
+          if (v.length <= 254 && /^[^\s@#&?\/]+@[^\s@#&?\/]+\.[^\s@#&?\/]+$/.test(v)) window.__gltReplyAddress = v;
+        }
+      } catch (e) { /* a malformed value is dropped */ }
+      history.replaceState(history.state, '', location.pathname + location.search);
+    })();
+  </script>
+  <!--
     Old links used the hash router: #/privacy, #/changelog, #/contact. The
     Chrome Web Store listing still points at #/privacy. Every page is now a
     real address, and this sends the old form to it before anything else
