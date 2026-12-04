@@ -7,8 +7,8 @@ import { DocPage } from '../components/DocPage';
 // SECURITY.md and DECISIONS.md in the extension repository, and the version
 // and date are updated by hand so the page never claims to be fresher than
 // the last time somebody actually read it.
-const LAST_UPDATED = '4 December 2026';
-const COVERS_VERSION = '1.10.0';
+const LAST_UPDATED = '5 December 2026';
+const COVERS_VERSION = '1.11.0';
 
 export const Privacy: React.FC = () => (
   <DocPage
@@ -86,9 +86,14 @@ export const Privacy: React.FC = () => (
               and the number of tabs, rules and accounts you have. Never label names, tab names,
               contacts or mail. Untick the box and none of that is attached. It is sent to our own
               relay at{' '}<code>gmail-tabs-feedback.sunmooncal.workers.dev</code>, which runs on
-              Cloudflare. The relay passes it to Resend, an email delivery service, which delivers
-              it to our support mailbox, <code>support@palworks.ai</code>. The relay stores no
-              message content. To limit abuse it keeps a count of messages per network for up to a
+              Cloudflare. From version 1.11.0 the relay posts it to our team's Google Chat space,
+              or, if Chat cannot be reached, passes it to Resend, an email delivery service, which
+              delivers it to our support mailbox, <code>support@palworks.ai</code>. It keeps the
+              message, with what was attached to it and no IP address, in a database on Cloudflare
+              (D1) for one year so we can plan fixes from it, then deletes it. Google handles the
+              Chat message under{' '}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">its privacy policy</a>.
+              (Up to version 1.10.0 it was only emailed, and the relay stored no message.) To limit abuse it keeps a count of messages per network for up to a
               day, under a keyed hash of your IP address rather than the address itself, and
               Cloudflare sees the IP address as it does for any site it serves. Resend keeps a copy
               of sent messages for a limited period under{' '}

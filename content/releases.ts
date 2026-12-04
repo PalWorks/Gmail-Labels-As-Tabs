@@ -23,6 +23,40 @@ export type Release = {
 
 const ALL_RELEASES: Release[] = [
   {
+    version: 'v1.11.0',
+    release: '1.11.0',
+    date: '5 December 2026',
+    tag: 'Drops that just work',
+    summary:
+      'A drop on a tab now ends with a green note and never leaves Gmail\'s menu open, cleanup rules start with one press of Run, a new icon, and many small fixes from a full review.',
+    points: [
+      {
+        title: 'Drag, drop, done',
+        body:
+          'Dropping an email on a tab no longer shows Gmail\'s Label menu, and it can no longer stay open. A green note says "Added to" the label and fades away; Gmail\'s own Undo is still there.',
+      },
+      {
+        title: 'Cleanup in three steps',
+        body:
+          'Copy the script, paste it into a new Apps Script project, press Run. It schedules itself to run once a day; one function stops it.',
+      },
+      {
+        title: 'Feedback reaches us faster',
+        body:
+          'What you send from Settings now reaches our team at once, and we keep it for a year to plan fixes from it, never with your network address.',
+      },
+      {
+        title: 'A new icon',
+        body: 'An envelope with tabs along its top, easier to spot among your extensions.',
+      },
+      {
+        title: 'Fixes from a full review',
+        body:
+          'Several quick drops in a row all land, labels in any language get their own unread count, and a backup includes the edit you just made.',
+      },
+    ],
+  },
+  {
     version: 'v1.10.0',
     release: '1.10.0',
     date: '4 December 2026',

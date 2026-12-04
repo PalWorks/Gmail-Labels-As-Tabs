@@ -10,24 +10,26 @@
  */
 
 export const VIDEO = {
-  id: 'PtjGAnSIG5o',
+  id: 'D7nxxl-SSFU',
   title: 'Gmail labels and searches as tabs: Chrome extension demo',
   description:
-    'A 90 second demo of Gmail Labels and Search Queries as Tabs in a real Gmail inbox: labels and searches as tabs, pinning a search, tab colours, reordering, the one-minute tour, cleanup rules and privacy. Inbox content is blurred.',
-  uploadDate: '2026-09-30',
+    'A 95 second demo of Gmail Labels and Search Queries as Tabs in a real Gmail inbox: labels and searches as tabs, pinning a search, dragging an email onto a tab, tab colours, reordering, the one-minute tour, cleanup rules that schedule themselves, and privacy. Inbox content is blurred.',
+  uploadDate: '2026-12-04',
   /** ISO 8601, and the seconds a person sees in the player. */
-  duration: 'PT1M31S',
-  seconds: 91,
+  duration: 'PT1M35S',
+  seconds: 95,
   poster: 'video/demo-poster',
   posterWidth: 1280,
   posterHeight: 720,
   chapters: [
     { start: 0, title: 'Your labels and searches, as tabs' },
     { start: 4, title: 'One click opens the view' },
-    { start: 20, title: 'Run any Gmail search, press +, and it stays as a tab' },
-    { start: 38, title: 'Colour the views that matter, and drag tabs into your order' },
-    { start: 56, title: 'The one-minute tour' },
-    { start: 74, title: 'Cleanup rules in your own Google account, and privacy' },
+    { start: 17, title: 'Run any Gmail search, press +, and it stays as a tab' },
+    { start: 32, title: 'Drag an email onto a tab to label it' },
+    { start: 40, title: 'Colour the views that matter, and drag tabs into your order' },
+    { start: 57, title: 'The one-minute tour' },
+    { start: 75, title: 'Cleanup rules in your own Google account: copy, paste, press Run' },
+    { start: 85, title: 'Privacy' },
   ],
 } as const;
 
