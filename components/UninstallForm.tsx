@@ -4,7 +4,8 @@
  *
  * The survey Chrome opens when someone removes the extension. It posts to the
  * same relay as the contact form (worker/, POST /v1/uninstall), with the same
- * challenge and honeypot, and the answer reaches support@palworks.ai. It
+ * challenge and honeypot. From 2026-12-04 the answer goes to the owner's Google
+ * Chat space (email if Chat fails) and is kept in D1 for a year (worker/src/deliver.ts). It
  * replaced a Tally form in 1.9.0, so nothing passes through a third party.
  *
  * Only the reason is asked for. Everything else is optional, and nothing
@@ -219,7 +220,8 @@ export const UninstallForm: React.FC = () => {
           {status === 'sending' ? 'Sending...' : 'Send my answer'}
         </button>
         <p className="field__hint" id="uninstall-privacy">
-          Sent to {SUPPORT_EMAIL} with the extension version, and nothing else unless you leave it in. See the{' '}
+          Goes to our team with the extension version, and nothing else unless you leave it in. Kept for one
+          year. See the{' '}
           <a href={`${import.meta.env.BASE_URL}privacy/#uninstall`}>privacy policy</a>.
         </p>
       </div>

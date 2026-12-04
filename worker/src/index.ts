@@ -31,8 +31,13 @@
  * else. It sends no confirmation to the visitor for the same reason: an
  * auto-reply to a typed-in address is a way to mail strangers.
  *
- * Nothing is stored except rate-limit counters and used challenge ids, keyed
- * by an HMAC of the IP rather than the IP, and each expires within a day.
+ * The contact form is stored nowhere: it is emailed, and the KV namespace holds only rate-limit
+ * counters and used challenge ids, keyed by an HMAC of the IP rather than the IP, each expiring
+ * within a day.
+ *
+ * The uninstall survey (from 2026-12-04, owner's decision) goes to the owner's Google Chat space,
+ * by email only if Chat fails, and is kept in D1 (palworks-feedback) for a year for release
+ * planning, without any IP address. See deliver.ts.
  */
 
 import {
@@ -49,6 +54,7 @@ import {
   validateFields,
   verifyChallenge,
 } from './logic';
+import { deliver, postChat, purgeOld, storeRow, chatSafe, type DbLike } from './deliver';
 
 export interface Env {
   RESEND_API_KEY: string;
@@ -62,6 +68,10 @@ export interface Env {
   BURST?: { limit: (o: { key: string }) => Promise<{ success: boolean }> };
   /** Shared PalWorks feedback counter (palworks-feedback-log); optional, see countFeedback(). */
   FEEDBACK_LOG?: KVNamespace;
+  /** Google Chat incoming webhook for the uninstall survey (secret). Without it, email is used. */
+  GCHAT_WEBHOOK_URL?: string;
+  /** palworks-feedback: uninstall answers kept for a year (deliver.ts). */
+  FEEDBACK_DB?: D1Database;
 }
 
 /** Names this Worker's submissions in the shared palworks-feedback-log namespace. */
@@ -167,14 +177,13 @@ async function admit(request: Request, env: Env, origin: string | null, form: Fo
   return null;
 }
 
-/** Hand one email to Resend and answer the form. */
-async function send(
+/** Hand one email to Resend: 'ok', or why it did not go. */
+async function sendEmail(
   env: Env,
-  origin: string | null,
   mail: { subject: string; text: string; html: string },
   replyTo: string,
   attachments: { filename: string; content: string }[] = []
-): Promise<Response> {
+): Promise<'ok' | 'timeout' | 'failed'> {
   let res: Response;
   try {
     res = await fetch('https://api.resend.com/emails', {
@@ -194,13 +203,25 @@ async function send(
       signal: AbortSignal.timeout(SEND_TIMEOUT_MS),
     });
   } catch (e) {
-    if (e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError')) {
-      return json({ error: 'Sending took too long. Try again in a few minutes, or write to us by email.' }, 504, origin);
-    }
-    return json({ error: 'The message could not be sent just now. Try again in a few minutes, or write to us by email.' }, 502, origin);
+    return e instanceof Error && (e.name === 'TimeoutError' || e.name === 'AbortError') ? 'timeout' : 'failed';
   }
-  if (!res.ok) {
-    // Never echo the provider's answer: it can name the account.
+  // Never echo the provider's answer: it can name the account.
+  return res.ok ? 'ok' : 'failed';
+}
+
+/** Email the form and answer it. */
+async function send(
+  env: Env,
+  origin: string | null,
+  mail: { subject: string; text: string; html: string },
+  replyTo: string,
+  attachments: { filename: string; content: string }[] = []
+): Promise<Response> {
+  const sent = await sendEmail(env, mail, replyTo, attachments);
+  if (sent === 'timeout') {
+    return json({ error: 'Sending took too long. Try again in a few minutes, or write to us by email.' }, 504, origin);
+  }
+  if (sent === 'failed') {
     return json({ error: 'The message could not be sent just now. Try again in a few minutes, or write to us by email.' }, 502, origin);
   }
   return json({ ok: true }, 200, origin);
@@ -270,9 +291,32 @@ async function handleUninstall(request: Request, env: Env, origin: string | null
   if (refused) return refused;
 
   const country = request.headers.get('cf-ipcountry') || 'unknown';
-  const res = await send(env, origin, buildUninstallEmail(checked.fields, { country }), checked.fields.email);
-  if (res.status === 200) countFeedback(env, ctx, 'uninstall');
-  return res;
+  const f = checked.fields;
+  const mail = buildUninstallEmail(f, { country });
+  const db = env.FEEDBACK_DB as unknown as DbLike | undefined;
+  const result = await deliver({
+    chat: () => postChat(fetch, env.GCHAT_WEBHOOK_URL, 'gmail-tabs-uninstall', chatSafe(`*Gmail Tabs uninstall survey*\n${mail.text}`)),
+    email: async () => (await sendEmail(env, mail, f.email)) === 'ok',
+    store: (delivered) =>
+      storeRow(
+        db,
+        {
+          product: FEEDBACK_PRODUCT,
+          kind: 'uninstall',
+          category: f.reason,
+          message: f.details,
+          replyTo: f.email,
+          extra: { otherExtension: f.otherExtension, version: f.version, country },
+        },
+        delivered
+      ),
+  });
+  if (ctx && typeof ctx.waitUntil === 'function') ctx.waitUntil(purgeOld(db));
+  if (!result.ok) {
+    return json({ error: 'The message could not be sent just now. Try again in a few minutes, or write to us by email.' }, 502, origin);
+  }
+  countFeedback(env, ctx, 'uninstall');
+  return json({ ok: true }, 200, origin);
 }
 
 export default {

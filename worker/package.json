@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "wrangler dev",
     "deploy": "wrangler deploy",
-    "test": "node --test test/logic.test.ts",
+    "test": "node --test test/logic.test.ts test/deliver.test.ts",
     "typecheck": "tsc --noEmit"
   },
   "devDependencies": {

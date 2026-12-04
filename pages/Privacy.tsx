@@ -108,7 +108,13 @@ export const Privacy: React.FC = () => (
               identifier travel either way. Clear the field if you would rather not hear back.
               Closing the tab sends nothing. If you answer, your choice, any words you
               add and the address you give, if you give one, go through the same relay as this
-              site's contact form (section 7) to our support mailbox, and nowhere else. Version
+              site's contact form (section 7). From 4 December 2026 the relay posts them to our
+              team's Google Chat space, or emails them to our support mailbox if Chat cannot be
+              reached, and keeps them in a database on Cloudflare (D1) for one year so we can plan
+              fixes, then deletes them. No IP address is kept with them. Google handles the Chat
+              message under{' '}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">its privacy policy</a>.
+              Nobody else receives them. Version
               1.8.1 and earlier opened a form hosted by Tally at <code>tally.so</code> instead,
               which processed answers under{' '}
               <a href="https://tally.so/help/privacy-policy" target="_blank" rel="noopener noreferrer">its privacy policy</a>;
@@ -213,7 +219,8 @@ export const Privacy: React.FC = () => (
             <h2>8. Your data, and your rights</h2>
             <p>
               We hold personal data only when you send it to us: a feedback message from inside the
-              extension, or a message through the contact form. You can ask us what we hold, ask us
+              extension, an answer to the uninstall survey, or a message through the contact form.
+              Survey answers are deleted automatically after one year. You can ask us what we hold, ask us
               to correct it, or ask us to delete it, by writing to{' '}
               <a href="mailto:support@palworks.ai">support@palworks.ai</a>. Everything else the
               extension keeps is in your own browser, where you can see it, export it or delete it

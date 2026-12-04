@@ -78,6 +78,28 @@ the reason, the name, the address or any attachment. The PalWorks ops dashboard 
 with a read-only token. Best-effort and after the reply, so it cannot change what the visitor
 sees; keys expire after 400 days. Refusals and honeypot hits are not counted.
 
+## Uninstall survey: Google Chat, then email, kept for a year (2026-12-04T10:21:48+00:00)
+
+The uninstall survey no longer goes to email first ([src/deliver.ts](src/deliver.ts)):
+
+1. **Google Chat.** One message in the owner's space through an incoming webhook (secret
+   `GCHAT_WEBHOOK_URL`, only `https://chat.googleapis.com/v1/spaces/...` is accepted), in the
+   thread `gmail-tabs-uninstall`. Every `<` a visitor typed is replaced so it cannot mention anyone.
+2. **Email**, the same message as before, only when Chat is not configured or does not answer.
+3. **D1** (`palworks-feedback`, binding `FEEDBACK_DB`, schema [schema/feedback.sql](schema/feedback.sql)):
+   one row per answer whatever happened above, with how it was delivered, and no IP address.
+   Rows older than 365 days are deleted on each new submission.
+
+The visitor sees success when any one of the three worked, and an error only when all three
+failed. The contact form is unchanged: email only, stored nowhere.
+
+Read what is kept (from this folder; never commit the output, it holds addresses):
+
+```bash
+npx wrangler d1 execute palworks-feedback --remote --json \
+  --command "SELECT created_at, kind, category, message, reply_to, extra, delivered FROM feedback ORDER BY created_at DESC LIMIT 50"
+```
+
 ## Rotating a secret
 
 ```bash

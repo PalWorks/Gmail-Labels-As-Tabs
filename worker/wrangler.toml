@@ -18,6 +18,7 @@ routes = [
 # Secrets, set with `wrangler secret put <NAME>` and never committed:
 #   RESEND_API_KEY     send-only Resend key, scoped to the palworks.ai domain
 #   CHALLENGE_SECRET   random; signs challenges and names IPs in counters
+#   GCHAT_WEBHOOK_URL  Google Chat incoming webhook for the uninstall survey (optional; email without it)
 [vars]
 CONTACT_FROM = "Gmail Labels as Tabs <support.gmailtabs@palworks.ai>"
 CONTACT_TO = "support@palworks.ai"
@@ -47,3 +48,11 @@ enabled = true
 [[kv_namespaces]]
 binding = "FEEDBACK_LOG"
 id = "401b712135ab4ce48f203ce20469eb4f"
+
+# The uninstall survey's answers, kept for a year for release planning (2026-12-04, deliver.ts).
+# No IP address is stored. Shared with the extension's feedback relay. Schema: schema/feedback.sql.
+#   wrangler d1 create palworks-feedback
+[[d1_databases]]
+binding = "FEEDBACK_DB"
+database_name = "palworks-feedback"
+database_id = "9559fe00-3104-496a-b6a1-e4c089103b2c"
