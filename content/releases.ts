@@ -23,6 +23,46 @@ export type Release = {
 
 const ALL_RELEASES: Release[] = [
   {
+    version: 'v1.10.0',
+    release: '1.10.0',
+    date: '4 December 2026',
+    tag: 'Drag mail onto a tab',
+    summary:
+      'Drag emails onto a label tab, a tab bar that stays where it belongs, searches that open as searches, and one permission fewer. Built from two reports a user sent with a screen recording.',
+    points: [
+      {
+        title: 'Drag emails onto a tab',
+        body:
+          'Drop conversations on a label tab and they get that label, just like a drop on the label in Gmail\'s sidebar, with Gmail\'s own Undo. From the inbox they move there; from anywhere else, the label is added.',
+      },
+      {
+        title: 'The bar stays above your emails',
+        body:
+          'In some Gmail layouts the tab bar could end up below the message list, or out of sight, until the page was reloaded. It now always sits under Gmail\'s toolbar.',
+      },
+      {
+        title: 'Advanced search tabs open the search',
+        body:
+          'A tab saved from Gmail\'s advanced search now opens its results directly instead of the search form, and a "within 1 month" range always means the last month.',
+      },
+      {
+        title: 'Matches Gmail\'s theme',
+        body:
+          'The bar takes the colour Gmail uses behind it, so it is seamless in Gmail\'s dark theme, and over a photo theme it lets Gmail\'s own card show through.',
+      },
+      {
+        title: 'One permission fewer',
+        body:
+          'The extension no longer asks to manage your apps and extensions; the Uninstall button in Settings works without it.',
+      },
+      {
+        title: 'Your reply address, filled in',
+        body:
+          'The feedback form in Settings, and the page that asks why you removed the extension, start with your Gmail address in the optional reply field. Clear it if you would rather not hear back.',
+      },
+    ],
+  },
+  {
     version: 'v1.9.0',
     release: '1.9.0',
     date: '26 November 2026',

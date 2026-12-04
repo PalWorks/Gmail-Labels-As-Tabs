@@ -7,8 +7,8 @@ import { DocPage } from '../components/DocPage';
 // SECURITY.md and DECISIONS.md in the extension repository, and the version
 // and date are updated by hand so the page never claims to be fresher than
 // the last time somebody actually read it.
-const LAST_UPDATED = '3 December 2026';
-const COVERS_VERSION = '1.9.0';
+const LAST_UPDATED = '4 December 2026';
+const COVERS_VERSION = '1.10.0';
 
 export const Privacy: React.FC = () => (
   <DocPage
@@ -131,12 +131,15 @@ export const Privacy: React.FC = () => (
             <ul>
               <li><code>storage</code>: save your tabs, rules, preferences and theme.</li>
               <li><code>downloads</code>: write the JSON backup file when you press Export.</li>
-              <li><code>management</code>: let the Uninstall button in Settings remove the extension.</li>
               <li><code>scripting</code>: start the tab bar in a Gmail tab you already had open. Chrome
                 only runs an extension in pages opened after it is installed or updated, so without this
                 you would have to reload Gmail by hand before the bar appeared. Added in 1.7.3.</li>
               <li><code>host permission for https://mail.google.com/*</code>: run inside Gmail, which is the whole point.</li>
             </ul>
+            <p>
+              Version 1.9.0 and earlier also asked for <code>management</code>, used only by the
+              Uninstall button in Settings. Version 1.10.0 dropped it: the button works without it.
+            </p>
             <p>
               There is no <code>&lt;all_urls&gt;</code> and no access to any other site. The
               {' '}<code>scripting</code> permission injects one file, the extension's own content

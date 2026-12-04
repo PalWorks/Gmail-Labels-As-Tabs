@@ -25,7 +25,8 @@ export type FeatureKey =
   | 'backup'
   | 'labelMenu'
   | 'openTabs'
-  | 'senderIcons';
+  | 'senderIcons'
+  | 'dropToTab';
 
 export interface Feature {
   readonly key: FeatureKey;
@@ -123,6 +124,13 @@ export const FEATURES: readonly Feature[] = [
     name: 'Optional sender icons in the inbox',
     title: 'See who mail is from, at a glance',
     body: "Optional, and off until you turn it on. Each inbox row gets a small chip naming the sender's organisation, such as mashreq.com, with a coloured letter, or the organisation's own icon if you allow it.",
+  },
+  {
+    key: 'dropToTab',
+    since: '1.10.0',
+    name: 'Drag emails onto a label tab to label them',
+    title: 'Drag mail onto a tab',
+    body: "Drop conversations on a label tab and they get that label, as a drop on the label in Gmail's sidebar would, with Gmail's own Undo.",
   },
 ];
 
