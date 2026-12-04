@@ -28,6 +28,7 @@ export const Footer: React.FC = () => (
         <p className="site-foot__heading">Guides</p>
         <Link to="/gmail-custom-tabs/">How to add custom tabs to Gmail</Link>
         <Link to="/gmail-search-operators/">Gmail search operators</Link>
+        <Link to="/gmail-tabs-extension-alternatives/">Switching from another tab extension</Link>
         <Link to="/#faq">Questions people ask</Link>
       </nav>
       <nav aria-label="Support and legal" className="site-foot__col">

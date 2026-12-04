@@ -17,8 +17,18 @@
 import { PRODUCT_NAME, SHORT_NAME } from './site';
 import { GUIDE_TITLE, GUIDE_UPDATED } from './guide';
 import { OPERATORS_UPDATED } from './operators';
+import { SWITCH_UPDATED } from './switching';
 
-export type RouteKind = 'home' | 'guide' | 'operators' | 'about' | 'privacy' | 'terms' | 'changelog' | 'contact';
+export type RouteKind =
+  | 'home'
+  | 'guide'
+  | 'operators'
+  | 'switching'
+  | 'about'
+  | 'privacy'
+  | 'terms'
+  | 'changelog'
+  | 'contact';
 
 export interface RouteMeta {
   /** Path inside the site, '' for the homepage, always ending in '/' otherwise. */
@@ -66,6 +76,17 @@ export const ROUTES: readonly RouteMeta[] = [
     updated: OPERATORS_UPDATED,
     changefreq: 'monthly',
     priority: 0.8,
+  },
+  {
+    path: 'gmail-tabs-extension-alternatives/',
+    kind: 'switching',
+    title: 'Gmail Tabs by cloudHQ alternative: switching tab extensions, compared',
+    description:
+      'Gmail Tabs by cloudHQ, Inbox Zero Tabs, TabMail and Better Gmail Tabs compared with a free, open source tab bar for Gmail, and how to move your tabs across in a few minutes.',
+    crumb: 'Switching extensions',
+    updated: SWITCH_UPDATED,
+    changefreq: 'monthly',
+    priority: 0.7,
   },
   {
     path: 'about/',

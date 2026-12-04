@@ -106,6 +106,7 @@ search and answer engines, fairly and in full:
 |---|---|
 | [/gmail-custom-tabs/](pages/Guide.tsx) | How to add custom tabs to Gmail, with Gmail's own options compared |
 | [/gmail-search-operators/](pages/Operators.tsx) | Every Gmail search operator, with examples, from [content/operators.ts](content/operators.ts) |
+| [/gmail-tabs-extension-alternatives/](pages/Switching.tsx) | Gmail Tabs by cloudHQ, Inbox Zero Tabs, TabMail and Better Gmail Tabs compared from their store listings, and how to move tabs across, from [content/switching.ts](content/switching.ts). Added 2026-12-04T10:41:21+00:00 |
 
 Keep them accurate over clever: an answer engine quotes the page that gives the whole
 answer, and stops quoting one it has caught being wrong.

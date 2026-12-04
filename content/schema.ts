@@ -42,6 +42,7 @@ import { HOWTO_STEPS, HOWTO_TITLE } from './howto';
 import { GUIDE_SECTIONS, GUIDE_SUMMARY, GUIDE_TITLE, GUIDE_UPDATED } from './guide';
 import { ROUTES, RouteMeta } from './routes';
 import { OPERATOR_FAQ, OPERATOR_GROUPS, OPERATORS_SUMMARY, OPERATORS_TITLE, OPERATORS_UPDATED } from './operators';
+import { SWITCH_FAQ, SWITCH_SECTIONS, SWITCH_SUMMARY, SWITCH_TITLE, SWITCH_UPDATED } from './switching';
 import { RELEASES, isoDate } from './releases';
 import { VIDEO, VIDEO_EMBED_URL, VIDEO_WATCH_URL, watchAt } from './video';
 
@@ -158,6 +159,7 @@ const PAGE_TYPE: Record<RouteMeta['kind'], string> = {
   home: 'WebPage',
   guide: 'WebPage',
   operators: 'WebPage',
+  switching: 'WebPage',
   about: 'AboutPage',
   privacy: 'WebPage',
   terms: 'WebPage',
@@ -179,7 +181,9 @@ function webpage(route: RouteMeta): Node {
     ...(route.kind === 'home' ? {} : { breadcrumb: { '@id': url(route.path) + '#breadcrumb' } }),
     primaryImageOfPage: { '@type': 'ImageObject', url: url('og-image.jpg') },
     ...(route.kind === 'home' ? { mainEntity: { '@id': APP_ID }, video: { '@id': VIDEO_ID } } : {}),
-    ...(route.kind === 'guide' || route.kind === 'operators' ? { mainEntity: { '@id': url(route.path) + '#article' } } : {}),
+    ...(route.kind === 'guide' || route.kind === 'operators' || route.kind === 'switching'
+      ? { mainEntity: { '@id': url(route.path) + '#article' } }
+      : {}),
     ...(route.kind === 'about' ? { mainEntity: { '@id': ORG_ID } } : {}),
   };
 }
@@ -251,6 +255,32 @@ function operatorsArticle(route: RouteMeta): Node {
     about: { '@type': 'Thing', name: 'Gmail search operators' },
     mentions: { '@id': APP_ID },
     articleSection: OPERATOR_GROUPS.map((g) => g.heading),
+    image: url('og-image.jpg'),
+  };
+}
+
+function switchingArticle(route: RouteMeta): Node {
+  return {
+    '@type': 'TechArticle',
+    '@id': url(route.path) + '#article',
+    headline: SWITCH_TITLE,
+    description: SWITCH_SUMMARY,
+    abstract: SWITCH_SUMMARY,
+    inLanguage: 'en',
+    datePublished: SWITCH_UPDATED,
+    dateModified: SWITCH_UPDATED,
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    mainEntityOfPage: { '@id': url(route.path) + '#webpage' },
+    about: [{ '@type': 'Thing', name: 'Gmail tab extensions' }, { '@id': APP_ID }],
+    mentions: [
+      { '@id': APP_ID },
+      { '@type': 'SoftwareApplication', name: 'Gmail Tabs by cloudHQ', applicationCategory: 'BrowserApplication' },
+      { '@type': 'SoftwareApplication', name: 'Inbox Zero Tabs for Gmail', applicationCategory: 'BrowserApplication' },
+      { '@type': 'SoftwareApplication', name: 'TabMail', applicationCategory: 'BrowserApplication' },
+      { '@type': 'SoftwareApplication', name: 'Better Gmail Tabs', applicationCategory: 'BrowserApplication' },
+    ],
+    articleSection: SWITCH_SECTIONS.map((s) => s.heading),
     image: url('og-image.jpg'),
   };
 }
@@ -338,6 +368,7 @@ export function graphFor(route: RouteMeta): Node {
   if (route.kind === 'home') nodes.push(faqPage(route), howTo(route), videoObject(route));
   if (route.kind === 'guide') nodes.push(guideArticle(route));
   if (route.kind === 'operators') nodes.push(operatorsArticle(route), faqNode(route, OPERATOR_FAQ));
+  if (route.kind === 'switching') nodes.push(switchingArticle(route), faqNode(route, SWITCH_FAQ));
   if (route.kind === 'changelog') nodes.push(releaseList(route));
   return { '@context': 'https://schema.org', '@graph': nodes };
 }

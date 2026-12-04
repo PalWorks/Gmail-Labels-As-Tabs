@@ -47,6 +47,11 @@ export const Guide: React.FC = () => (
     ))}
 
     <p>
+      Already using another tab extension, such as Gmail Tabs by cloudHQ?{' '}
+      <Link to="/gmail-tabs-extension-alternatives/">How they compare, and how to switch</Link>.
+    </p>
+
+    <p>
       Not sure what to put in a tab? <Link to="/gmail-search-operators/">Every Gmail search operator, with examples</Link>{' '}
       lists the searches people keep.
     </p>

@@ -48,7 +48,7 @@ const jsonForScript = (v) => JSON.stringify(v, null, 2).replace(/</g, '\\u003c')
 
 function head(route, { noindex = false } = {}) {
   const canonical = site.url(route.path);
-  const type = route.kind === 'guide' ? 'article' : 'website';
+  const type = route.kind === 'guide' || route.kind === 'switching' ? 'article' : 'website';
   const lines = [
     `<title>${esc(route.title)}</title>`,
     `<meta name="description" content="${esc(route.description)}" />`,
@@ -66,7 +66,7 @@ function head(route, { noindex = false } = {}) {
     `<meta property="og:image:width" content="${OG_IMAGE.width}" />`,
     `<meta property="og:image:height" content="${OG_IMAGE.height}" />`,
     `<meta property="og:image:alt" content="${esc(OG_IMAGE.alt)}" />`,
-    route.kind === 'guide' ? `<meta property="article:modified_time" content="${route.updated}" />` : '',
+    route.kind === 'guide' || route.kind === 'switching' ? `<meta property="article:modified_time" content="${route.updated}" />` : '',
     `<meta name="twitter:card" content="summary_large_image" />`,
     `<meta name="twitter:title" content="${esc(route.title)}" />`,
     `<meta name="twitter:description" content="${esc(route.description)}" />`,
@@ -307,6 +307,7 @@ ${FAQ_ITEMS.map((q) => `- ${q.question} ${q.answer}`).join('\n')}
 ${link(byKind.home, 'what it does, the interactive tour, how it works, and the FAQ')}
 ${link(byKind.guide, "how to get custom tabs in Gmail: category tabs, Multiple Inboxes, bookmarked searches and this extension compared")}
 ${link(byKind.operators, 'every Gmail search operator with an example, and the searches worth keeping as a tab')}
+${link(byKind.switching, 'Gmail Tabs by cloudHQ, Inbox Zero Tabs, TabMail and Better Gmail Tabs compared, and how to move your tabs across')}
 ${link(byKind.about, 'who makes it, what it promises, and how it is kept working when Gmail changes')}
 ${link(byKind.privacy, 'what is stored, what is never read, and every outbound request')}
 ${link(byKind.changelog, 'what each release changed')}

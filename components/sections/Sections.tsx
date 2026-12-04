@@ -147,8 +147,9 @@ export const HowItWorks: React.FC = () => (
 );
 
 const Cell: React.FC<{ value: string; ours: boolean; plain?: boolean }> = ({ value, ours, plain }) => {
-  const yes = !plain && value.startsWith('Yes');
-  const no = !plain && value.startsWith('No');
+  // Whole words only: "Not listed" or "Not yet" is not a "No", and must not wear its mark.
+  const yes = !plain && /^Yes\b/.test(value);
+  const no = !plain && /^No\b/.test(value);
   return (
     <td className={ours ? 'is-ours' : undefined}>
       {yes && <Check className="cell-icon cell-icon--yes" aria-hidden="true" />}
@@ -158,22 +159,28 @@ const Cell: React.FC<{ value: string; ours: boolean; plain?: boolean }> = ({ val
   );
 };
 
-export const CompareTable: React.FC<{ caption?: string }> = ({ caption }) => (
+/** A comparison whose last column is this extension. */
+export interface Comparison {
+  readonly columns: readonly string[];
+  readonly rows: readonly { readonly label: string; readonly values: readonly string[]; readonly plain?: boolean }[];
+}
+
+export const CompareTable: React.FC<{ caption?: string; data?: Comparison }> = ({ caption, data = GUIDE_COMPARISON }) => (
   <div className="compare-scroll">
     <table className="compare">
       {caption && <caption>{caption}</caption>}
       <thead>
         <tr>
           <td />
-          {GUIDE_COMPARISON.columns.map((c, i) => (
-            <th scope="col" key={c} className={i === GUIDE_COMPARISON.columns.length - 1 ? 'is-ours' : undefined}>
+          {data.columns.map((c, i) => (
+            <th scope="col" key={c} className={i === data.columns.length - 1 ? 'is-ours' : undefined}>
               {c}
             </th>
           ))}
         </tr>
       </thead>
       <tbody>
-        {GUIDE_COMPARISON.rows.map((r) => (
+        {data.rows.map((r) => (
           <tr key={r.label}>
             <th scope="row">{r.label}</th>
             {r.values.map((v, i) => (

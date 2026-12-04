@@ -5,6 +5,7 @@ import { Navbar } from './components/Navbar';
 import { Footer } from './components/Footer';
 import { Home } from './pages/Home';
 import { Guide } from './pages/Guide';
+import { Switching } from './pages/Switching';
 import { Operators } from './pages/Operators';
 import { About } from './pages/About';
 import { Privacy } from './pages/Privacy';
@@ -65,6 +66,7 @@ export const App: React.FC = () => (
         <Route path="/" element={<Home />} />
         <Route path="/gmail-custom-tabs/" element={<Guide />} />
         <Route path="/gmail-search-operators/" element={<Operators />} />
+        <Route path="/gmail-tabs-extension-alternatives/" element={<Switching />} />
         <Route path="/about/" element={<About />} />
         <Route path="/privacy/" element={<Privacy />} />
         <Route path="/terms/" element={<Terms />} />
