@@ -194,16 +194,20 @@ export const Privacy: React.FC = () => (
               message and any files you attached go to our own relay at{' '}
               <code>gmail-tabs-contact.palworks.ai</code>, which runs on Cloudflare. The relay
               checks the message and passes it to Resend, an email delivery service, which
-              delivers it to our support mailbox, <code>support@palworks.ai</code>. Your address is
-              used as the reply address, so that we can answer you, and for nothing else: we send
-              no newsletter and add you to no list. The relay stores none of it. To limit abuse it
+              delivers it to our support mailbox, <code>support@palworks.ai</code>. From 4 December
+              2026 the relay also posts the text of your message, with your name and address but
+              not your files, to our team's Google Chat space, so we see it sooner; Google handles
+              that message under{' '}
+              <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">its privacy policy</a>.
+              Your address is used as the reply address, so that we can answer you, and for nothing
+              else: we send no newsletter and add you to no list. The relay stores none of it. To limit abuse it
               keeps a count of messages per network for up to a day, under a keyed hash of your IP
               address rather than the address itself, and Cloudflare sees the IP address as it
               does for any site it serves. Resend keeps a copy of sent messages for a limited
               period under{' '}
               <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">its privacy policy</a>.
-              We keep your message in the support mailbox for as long as it takes to deal with it,
-              and delete it when you ask.
+              We keep your message in the support mailbox and the Chat space for as long as it takes
+              to deal with it, and delete it when you ask.
             </p>
             <p>
               Before you press Send, the form does a small amount of work in your browser to prove

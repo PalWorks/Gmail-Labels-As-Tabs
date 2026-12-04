@@ -91,7 +91,16 @@ The uninstall survey no longer goes to email first ([src/deliver.ts](src/deliver
    Rows older than 365 days are deleted on each new submission.
 
 The visitor sees success when any one of the three worked, and an error only when all three
-failed. The contact form is unchanged: email only, stored nowhere.
+failed.
+
+## Contact form: email, plus a copy in Google Chat (2026-12-04T13:43:39+00:00)
+
+The contact form still goes by email, because only email carries the attachments. At the same
+time the relay posts the text (name, address, topic, subject, message, and the names of any
+files) to the same Chat space, in the thread `gmail-tabs-contact`. Nothing is stored. The visitor
+sees success when the email went, or when Chat has the message and nothing was attached
+(`contactAnswer` in [src/deliver.ts](src/deliver.ts)); otherwise the email's own error, so they
+can resend.
 
 Read what is kept (from this folder; never commit the output, it holds addresses):
 

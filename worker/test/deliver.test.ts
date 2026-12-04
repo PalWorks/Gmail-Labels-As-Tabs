@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: AGPL-3.0-only
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { chatSafe, chatUrl, isChatWebhook, postChat, storeRow, purgeOld, deliver, RETENTION_DAYS } from '../src/deliver.ts';
+import { chatSafe, chatUrl, isChatWebhook, postChat, storeRow, purgeOld, deliver, contactAnswer, RETENTION_DAYS } from '../src/deliver.ts';
 
 const HOOK = 'https://chat.googleapis.com/v1/spaces/AAA/messages?key=k&token=t';
 const row = { product: 'gmail-tabs', kind: 'uninstall' as const, category: 'slow', message: 'hi', replyTo: '', extra: { version: '1.10.0' } };
@@ -68,6 +68,17 @@ test('purgeOld deletes rows past retention', async () => {
   const cutoff = new Date(Date.parse('2026-12-04T00:00:00Z') - RETENTION_DAYS * 86400000).toISOString();
   assert.deepEqual(db.calls[0].args, [cutoff]);
   await purgeOld(fakeDb(true)); // never throws
+});
+
+test('contactAnswer: the email decides, unless Chat has a message with nothing attached', () => {
+  assert.equal(contactAnswer('ok', false, true), 'ok');
+  assert.equal(contactAnswer('ok', true, false), 'ok');
+  assert.equal(contactAnswer('failed', true, false), 'ok');
+  assert.equal(contactAnswer('timeout', true, false), 'ok');
+  // Files travel only by email: Chat alone would lose them, so the visitor is told to resend.
+  assert.equal(contactAnswer('failed', true, true), 'failed');
+  assert.equal(contactAnswer('timeout', true, true), 'timeout');
+  assert.equal(contactAnswer('failed', false, false), 'failed');
 });
 
 test('deliver: Chat first, no email when Chat works', async () => {

@@ -31,9 +31,10 @@
  * else. It sends no confirmation to the visitor for the same reason: an
  * auto-reply to a typed-in address is a way to mail strangers.
  *
- * The contact form is stored nowhere: it is emailed, and the KV namespace holds only rate-limit
- * counters and used challenge ids, keyed by an HMAC of the IP rather than the IP, each expiring
- * within a day.
+ * The contact form is stored nowhere: it is emailed (with its attachments) and, from 2026-12-04,
+ * a copy of its text is posted to the owner's Google Chat space at the same time (see
+ * contactAnswer in deliver.ts). The KV namespace holds only rate-limit counters and used challenge
+ * ids, keyed by an HMAC of the IP rather than the IP, each expiring within a day.
  *
  * The uninstall survey (from 2026-12-04, owner's decision) goes to the owner's Google Chat space,
  * by email only if Chat fails, and is kept in D1 (palworks-feedback) for a year for release
@@ -54,7 +55,7 @@ import {
   validateFields,
   verifyChallenge,
 } from './logic';
-import { deliver, postChat, purgeOld, storeRow, chatSafe, type DbLike } from './deliver';
+import { contactAnswer, deliver, postChat, purgeOld, storeRow, chatSafe, type DbLike } from './deliver';
 
 export interface Env {
   RESEND_API_KEY: string;
@@ -209,15 +210,8 @@ async function sendEmail(
   return res.ok ? 'ok' : 'failed';
 }
 
-/** Email the form and answer it. */
-async function send(
-  env: Env,
-  origin: string | null,
-  mail: { subject: string; text: string; html: string },
-  replyTo: string,
-  attachments: { filename: string; content: string }[] = []
-): Promise<Response> {
-  const sent = await sendEmail(env, mail, replyTo, attachments);
+/** The answer to the visitor for how the sending went. */
+function answer(sent: 'ok' | 'timeout' | 'failed', origin: string | null): Response {
   if (sent === 'timeout') {
     return json({ error: 'Sending took too long. Try again in a few minutes, or write to us by email.' }, 504, origin);
   }
@@ -266,13 +260,13 @@ async function handleContact(request: Request, env: Env, origin: string | null, 
 
   const country = request.headers.get('cf-ipcountry') || 'unknown';
   const mail = buildEmail(checked.fields, { country, files: files.files });
-  const res = await send(
-    env,
-    origin,
-    mail,
-    checked.fields.email,
-    files.files.map((f) => ({ filename: f.filename, content: toBase64(f.bytes) }))
-  );
+  const attachments = files.files.map((f) => ({ filename: f.filename, content: toBase64(f.bytes) }));
+  const note = attachments.length ? '\n(The attached files are in the email to support@palworks.ai.)' : '';
+  const [sent, chatOk] = await Promise.all([
+    sendEmail(env, mail, checked.fields.email, attachments),
+    postChat(fetch, env.GCHAT_WEBHOOK_URL, 'gmail-tabs-contact', chatSafe(`*Gmail Tabs website message*${note}\n${mail.text}`)),
+  ]);
+  const res = answer(contactAnswer(sent, chatOk, attachments.length > 0), origin);
   if (res.status === 200) countFeedback(env, ctx, 'contact');
   return res;
 }

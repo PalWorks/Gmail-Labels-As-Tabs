@@ -112,6 +112,21 @@ export async function purgeOld(db: DbLike | undefined, now = new Date()): Promis
   }
 }
 
+/**
+ * The contact form (owner's decision, 2026-12-04): email stays the channel that carries the
+ * attachments, and Chat gets a copy of the text at the same time so it is seen at once. The
+ * visitor is told it worked when the email went, or when Chat has it and there was nothing
+ * attached that only email could carry. Otherwise they see the email's own error and can resend.
+ */
+export function contactAnswer(
+  email: 'ok' | 'timeout' | 'failed',
+  chatOk: boolean,
+  hasAttachments: boolean
+): 'ok' | 'timeout' | 'failed' {
+  if (email === 'ok') return 'ok';
+  return chatOk && !hasAttachments ? 'ok' : email;
+}
+
 /** Chat, else email; then keep it. `ok` is what the person is told. */
 export async function deliver(steps: {
   chat: () => Promise<boolean>;
