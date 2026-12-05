@@ -95,7 +95,7 @@ export const FEATURES: readonly Feature[] = [
     since: '1.3.0',
     name: 'Cleanup rules generated as a Google Apps Script',
     title: 'Cleanup rules that run in your account',
-    body: 'Clear Promotions after 30 days, archive newsletters after 14. The extension writes a Google Apps Script that you read, paste into your own account and schedule. Mail goes to Trash, where Gmail keeps it for 30 days.',
+    body: 'Clear Promotions after 30 days, archive newsletters after 14. The extension writes a Google Apps Script that you read, paste into a new project in your own account, and start with one press of Run; it schedules itself, and one function stops it. Mail goes to Trash, where Gmail keeps it for 30 days.',
   },
   {
     key: 'backup',
@@ -130,7 +130,7 @@ export const FEATURES: readonly Feature[] = [
     since: '1.10.0',
     name: 'Drag emails onto a label tab to label them',
     title: 'Drag mail onto a tab',
-    body: "Drop conversations on a label tab and they get that label, as a drop on the label in Gmail's sidebar would, with Gmail's own Undo.",
+    body: "Drop conversations on a label tab and they get that label, as a drop on the label in Gmail's sidebar would, with Gmail's own Undo. A short green note confirms it.",
   },
 ];
 

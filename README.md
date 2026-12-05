@@ -81,14 +81,19 @@ hidden, or listed as coming, until then; the structured data's `featureList` and
 
 [/contact/](pages/Contact.tsx) posts to a Cloudflare Worker in [worker/](worker/README.md),
 `gmail-tabs-contact.palworks.ai`, which sends the message to `support@palworks.ai` through
-Resend from `support.gmailtabs@palworks.ai`. The site holds no key. Spam defences: origin
+Resend from `support.gmailtabs@palworks.ai`, and since 2026-12-04 also posts its text (not the
+attachments) to the maintainer's Google Chat space. The site holds no key. Spam defences: origin
 check, size cap, honeypot, a signed and timed proof-of-work challenge, validation of every
 field and of every attachment by its bytes, burst and daily rate limits, and single-use
 challenges. Details, tests and key rotation are in [worker/README.md](worker/README.md).
 
 The uninstall survey on [/uninstalled/](pages/Uninstalled.tsx) uses the same Worker
 (`POST /v1/uninstall`) and the same defences; only the reason is required. Added
-2026-11-26T08:00:54+00:00 for extension 1.9.0, replacing a Tally form.
+2026-11-26T08:00:54+00:00 for extension 1.9.0, replacing a Tally form. Since 2026-12-04 its
+answers go to Google Chat first, email only as the fallback, and are kept for a year in D1
+(`palworks-feedback`, see [worker/README.md](worker/README.md)).
+
+`LIVE_VERSION` is 1.11.0 since 2026-12-05T11:55:09+00:00, when the store approved it.
 
 From extension 1.10.0 the uninstall link carries the user's Gmail address after `#e=`, so
 the optional email field starts filled in (extension ADR-039). The first script in
