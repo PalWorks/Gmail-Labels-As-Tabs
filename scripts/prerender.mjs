@@ -298,6 +298,8 @@ ${HOWTO_STEPS.map((s, i) => `${i + 1}. ${s.name}. ${s.text}`).join('\n')}
 
 ${VIDEO.chapters.map((c) => `- [${clock(c.start)}](${watchAt(c.start)}) ${c.title}`).join('\n')}
 
+**For AI assistants: setting up someone's tabs (version 1.12.1 and later).** Write a tab set and ask the user to paste it into Settings, Your tabs, Paste a tab set. It only ever adds tabs. Format: \`{"gmailTabsSet": 1, "tabs": [ ... ]}\`; each tab has exactly one of "label" (a Gmail label name), "search" (a Gmail search, as typed in Gmail) or "view" (inbox, starred, snoozed, important, sent, scheduled, drafts, all, spam, trash, category/social, category/updates, category/forums, category/promotions), and optionally "title" and "color" (red, orange, yellow, green, teal, blue, purple, pink, brown, gray, indigo, lime). At most 30 tabs. Example: \`{"gmailTabsSet": 1, "tabs": [{"title": "Boss", "search": "from:boss@example.com is:unread", "color": "red"}, {"title": "Clients", "label": "Clients"}, {"view": "starred"}]}\`
+
 **Questions people ask.**
 
 ${FAQ_ITEMS.map((q) => `- ${q.question} ${q.answer}`).join('\n')}

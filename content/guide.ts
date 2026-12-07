@@ -11,7 +11,7 @@
  * engines quote the page that gives the whole answer.
  */
 
-export const GUIDE_UPDATED = '2026-09-29';
+export const GUIDE_UPDATED = '2026-12-07';
 
 export interface GuideSection {
   readonly id: string;
@@ -46,6 +46,15 @@ export const GUIDE_SECTIONS: readonly GuideSection[] = [
     heading: 'Bookmarking a search',
     paragraphs: [
       'Every Gmail search has its own address, so a search can be saved as a browser bookmark and opened from the bookmarks bar. It works with any operator. It also sits outside Gmail, shows no unread count, and opens the search as if you had typed it.',
+    ],
+  },
+  {
+    id: 'ai-assistants',
+    heading: 'Tabs set up by an AI assistant',
+    paragraphs: [
+      'From version 1.12.1 an AI assistant such as Claude, ChatGPT or Gemini can set up your tabs. Ask it for a Gmail Labels as Tabs tab set, then paste what it writes into Settings, Your tabs, Paste a tab set (or Configure tabs over Gmail). You see the tabs before anything is added, and a tab set only ever adds: nothing on your bar is removed or changed.',
+      'A tab set is JSON: {"gmailTabsSet": 1, "tabs": [...]}. Each tab has exactly one of "label" (a Gmail label\'s name, such as "Clients" or "Work/Invoices"), "search" (a Gmail search as typed in Gmail\'s search box, such as "from:boss@example.com is:unread") or "view" (one of inbox, starred, snoozed, important, sent, scheduled, drafts, all, spam, trash, category/social, category/updates, category/forums, category/promotions). A tab may also have a "title" and a "color": red, orange, yellow, green, teal, blue, purple, pink, brown, gray, indigo or lime. At most 30 tabs.',
+      'Example: {"gmailTabsSet": 1, "tabs": [{"title": "Boss", "search": "from:boss@example.com is:unread", "color": "red"}, {"title": "Clients", "label": "Clients"}, {"view": "starred"}]}',
     ],
   },
   {
