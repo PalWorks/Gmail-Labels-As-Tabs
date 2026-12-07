@@ -70,7 +70,7 @@ const ALL_FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     question: "Can it show who an email is from at a glance?",
-    answer: "Yes, if you turn on sender icons in Settings. Each inbox row gets a small chip naming the sender's organisation, such as mashreq.com, with a coloured letter or, if you allow it, the organisation's own icon. It is off until you turn it on.",
+    answer: "Yes. Each inbox row gets a small chip naming the sender's organisation, such as mashreq.com, with its icon. It is on by default from version 1.12.0; turn it off in Settings.",
     since: "1.8.0"
   },
   {
@@ -83,11 +83,11 @@ const ALL_FAQ_ITEMS: readonly FaqItem[] = [
   },
   {
     question: "Does it work with Gmail dark mode?",
-    answer: "Yes. Light, Dark and System are all supported, and System follows Gmail's own theme, so a light Gmail on a dark desktop still gets a light tab bar."
+    answer: "Yes. Auto, Light and Dark are all supported. Auto, the default, follows Gmail's own theme, so a light Gmail on a dark desktop still gets a light tab bar."
   },
   {
     question: "Does it slow Gmail down?",
-    answer: "No. It draws one small bar on a page you have already loaded, and it fetches nothing of its own."
+    answer: "No. It draws one small bar on a page you have already loaded. The only thing it fetches is small website icons for sender icons."
   },
   {
     question: "Does it work in Edge, Brave or Firefox?",
