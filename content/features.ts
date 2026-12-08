@@ -88,7 +88,7 @@ export const FEATURES: readonly Feature[] = [
     since: '1.4.0',
     name: "Light, dark, and a System theme that follows Gmail's own theme",
     title: 'Matches the Gmail you are looking at',
-    body: "Light, Dark or System, where System follows Gmail's own theme rather than your desktop's, so a light Gmail on a dark computer still gets a light bar.",
+    body: "Auto, Light or Dark. Auto, the default, follows Gmail's own theme rather than your desktop's, so a light Gmail on a dark computer still gets a light bar.",
   },
   {
     key: 'rules',
@@ -123,7 +123,7 @@ export const FEATURES: readonly Feature[] = [
     since: '1.8.0',
     name: 'Optional sender icons in the inbox',
     title: 'See who mail is from, at a glance',
-    body: "Optional, and off until you turn it on. Each inbox row gets a small chip naming the sender's organisation, such as mashreq.com, with a coloured letter, or the organisation's own icon if you allow it.",
+    body: "Each inbox row gets a small chip naming the sender's organisation, such as mashreq.com, with its icon. On by default; one click turns it off.",
   },
   {
     key: 'dropToTab',
