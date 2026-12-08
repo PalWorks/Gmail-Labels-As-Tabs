@@ -23,6 +23,39 @@ export type Release = {
 
 const ALL_RELEASES: Release[] = [
   {
+    version: 'v1.12.1',
+    release: '1.12.1',
+    date: '9 December 2026',
+    tag: 'One email, one tab',
+    summary:
+      'A dropped email now leaves your other tabs, coloured tabs take no extra room, an AI assistant can set up your tabs, and clicking the tab you are on brings in new mail.',
+    points: [
+      {
+        title: 'One email, one tab',
+        body:
+          'Dropping an email on a tab moves it there and removes it from your other tabs, so it shows in one place. Settings can keep it on your other tabs, or only add the label. The first drop says so.',
+      },
+      {
+        title: 'Colour as an outline',
+        body: 'A coloured tab now has an outline in its colour instead of a dot, so it is no wider than a plain one. The dot is one setting away.',
+      },
+      {
+        title: 'Tab sets from an AI assistant',
+        body:
+          'Ask Claude, ChatGPT or Gemini for a tab set, paste it into Settings, see the tabs it adds, and press Add. It only ever adds.',
+      },
+      {
+        title: 'Click the tab you are on to refresh',
+        body: 'Clicking the tab already showing reloads its list, as Gmail\'s own sidebar does.',
+      },
+      {
+        title: 'Fixes',
+        body:
+          'A tab\'s colour can be removed again, sender icon settings grey out while sender icons are off, and the Focus starter set\'s Starred tab takes drops.',
+      },
+    ],
+  },
+  {
     version: 'v1.12.0',
     release: '1.12.0',
     date: '8 December 2026',

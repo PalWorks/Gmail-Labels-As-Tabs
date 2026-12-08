@@ -67,7 +67,7 @@ export const FEATURES: readonly Feature[] = [
     since: '1.3.0',
     name: 'Tab colours from an accessible palette',
     title: 'Colour for the views that matter',
-    body: 'Twelve colours, chosen to stay readable in light and dark. Colour is never the only signal, so the bar still reads without it.',
+    body: 'Twelve colours, chosen to stay readable in light and dark, shown as an outline round the tab or a dot before its name. Colour is never the only signal, so the bar still reads without it.',
   },
   {
     key: 'reorder',
@@ -130,7 +130,7 @@ export const FEATURES: readonly Feature[] = [
     since: '1.10.0',
     name: 'Drag emails onto a tab to move them there',
     title: 'Drag mail onto a tab',
-    body: "Drop conversations on a label tab and they move there, with Gmail's own Undo; one setting makes a drop only add the label. Drop on Inbox to move mail back, or on Starred to star it. A short note confirms it, or says why not.",
+    body: "Drop conversations on a label tab and they move there and leave your other tabs, with Gmail's own Undo; Settings can keep them on your other tabs, or only add the label. Drop on Inbox to move mail back, or on Gmail's Starred view to star it. A short note confirms it, or says why not.",
   },
 ];
 
