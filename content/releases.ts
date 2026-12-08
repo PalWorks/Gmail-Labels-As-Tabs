@@ -23,6 +23,44 @@ export type Release = {
 
 const ALL_RELEASES: Release[] = [
   {
+    version: 'v1.12.0',
+    release: '1.12.0',
+    date: '8 December 2026',
+    tag: 'No silent dead ends',
+    summary:
+      'Dragging works again with Gmail\'s new drag pointer, a drop moves the email where you dropped it, starter tabs set up a useful bar in one click, and anything that cannot happen now says why.',
+    points: [
+      {
+        title: 'Dragging works again',
+        body:
+          'Gmail changed the pointer it shows while you drag an email. Drops recognise it again, and the tab the email will land on stands out.',
+      },
+      {
+        title: 'A drop moves the email',
+        body:
+          'Dropping an email on a tab moves it there, wherever you drag it from. One setting switches back to only adding the label. Drop on Inbox to move it back, or on Starred to star it.',
+      },
+      {
+        title: 'Nothing ends in silence',
+        body:
+          'If a drop, a shortcut or a tab cannot work, a short note says why, and a tab whose label is gone is marked.',
+      },
+      {
+        title: 'Starter tabs',
+        body: 'A useful bar in one click, from four sets: Focus, Work, Life admin and the new Catch up.',
+      },
+      {
+        title: 'Sender icons for everyone',
+        body: 'Each inbox row shows who it is from, with the sender\'s icon. On by default; turn it off in Settings.',
+      },
+      {
+        title: 'Clearer Settings, Auto theme',
+        body:
+          'Settings is numbered in reading order and shorter, with tips on hover. The bar follows Gmail\'s light or dark theme by default.',
+      },
+    ],
+  },
+  {
     version: 'v1.11.0',
     release: '1.11.0',
     date: '5 December 2026',

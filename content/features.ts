@@ -86,7 +86,7 @@ export const FEATURES: readonly Feature[] = [
   {
     key: 'themes',
     since: '1.4.0',
-    name: "Light, dark, and a System theme that follows Gmail's own theme",
+    name: "Light, dark, and an Auto theme that follows Gmail's own theme",
     title: 'Matches the Gmail you are looking at',
     body: "Auto, Light or Dark. Auto, the default, follows Gmail's own theme rather than your desktop's, so a light Gmail on a dark computer still gets a light bar.",
   },
@@ -121,16 +121,16 @@ export const FEATURES: readonly Feature[] = [
   {
     key: 'senderIcons',
     since: '1.8.0',
-    name: 'Optional sender icons in the inbox',
+    name: 'Sender icons in the inbox',
     title: 'See who mail is from, at a glance',
-    body: "Each inbox row gets a small chip naming the sender's organisation, such as mashreq.com, with its icon. On by default; one click turns it off.",
+    body: "Each inbox row gets a small chip naming the sender's organisation, such as mashreq.com, with its icon. On by default; turn it off in Settings.",
   },
   {
     key: 'dropToTab',
     since: '1.10.0',
-    name: 'Drag emails onto a label tab to label them',
+    name: 'Drag emails onto a tab to move them there',
     title: 'Drag mail onto a tab',
-    body: "Drop conversations on a label tab and they get that label, as a drop on the label in Gmail's sidebar would, with Gmail's own Undo. A short green note confirms it.",
+    body: "Drop conversations on a label tab and they move there, with Gmail's own Undo; one setting makes a drop only add the label. Drop on Inbox to move mail back, or on Starred to star it. A short note confirms it, or says why not.",
   },
 ];
 
