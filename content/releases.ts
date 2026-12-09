@@ -23,6 +23,26 @@ export type Release = {
 
 const ALL_RELEASES: Release[] = [
   {
+    version: 'v1.12.2',
+    release: '1.12.2',
+    date: 'December 2026',
+    tag: 'Counts that keep up',
+    summary:
+      'Unread counts for labels Gmail\'s left-hand menu does not show now update as soon as you read, unread or move mail.',
+    points: [
+      {
+        title: 'Counts that keep up',
+        body:
+          'A label under a collapsed parent, or under "More" in Gmail\'s left-hand menu, now shows the right unread count right after you read, unread or move mail, without reloading Gmail.',
+      },
+      {
+        title: 'Fixes',
+        body:
+          'A count no longer shows on the wrong tab when two labels have look-alike names, and two Gmail windows saving at the same moment no longer undo each other.',
+      },
+    ],
+  },
+  {
     version: 'v1.12.1',
     release: '1.12.1',
     date: '9 December 2026',
