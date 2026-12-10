@@ -23,6 +23,20 @@ export type Release = {
 
 const ALL_RELEASES: Release[] = [
   {
+    version: 'v1.12.3',
+    release: '1.12.3',
+    date: 'December 2026',
+    tag: 'A clean slate after updates',
+    summary: 'After an update, Settings no longer shows an old error recorded by an earlier version.',
+    points: [
+      {
+        title: 'A clean slate after updates',
+        body:
+          'Each part of the Gmail integration in Settings starts afresh after an update and shows "Not used yet" until it runs, instead of an old message from the version before.',
+      },
+    ],
+  },
+  {
     version: 'v1.12.2',
     release: '1.12.2',
     date: 'December 2026',
