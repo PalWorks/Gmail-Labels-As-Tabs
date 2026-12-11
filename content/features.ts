@@ -26,7 +26,8 @@ export type FeatureKey =
   | 'labelMenu'
   | 'openTabs'
   | 'senderIcons'
-  | 'dropToTab';
+  | 'dropToTab'
+  | 'manyTabs';
 
 export interface Feature {
   readonly key: FeatureKey;
@@ -131,6 +132,12 @@ export const FEATURES: readonly Feature[] = [
     name: 'Drag emails onto a tab to move them there',
     title: 'Drag mail onto a tab',
     body: "Drop conversations on a label tab and they move there and leave your other tabs, with Gmail's own Undo; Settings can keep them on your other tabs, or only add the label. Drop on Inbox to move mail back, or on Gmail's Starred view to star it. A short note confirms it, or says why not.",
+  },  {
+    key: 'manyTabs',
+    since: '1.12.3',
+    name: 'Many tabs: wrap them or scroll them on one line',
+    title: 'Room for many tabs',
+    body: "When your tabs do not fit, wrap them onto more rows with + and the settings icon kept at the right of the first row, or keep them on one line and scroll with arrows, a trackpad swipe or Shift + wheel. On one line the open tab stays in view, and a dot on an arrow shows unread mail beyond it.",
   },
 ];
 

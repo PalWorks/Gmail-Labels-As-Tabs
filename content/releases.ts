@@ -26,9 +26,19 @@ const ALL_RELEASES: Release[] = [
     version: 'v1.12.3',
     release: '1.12.3',
     date: 'December 2026',
-    tag: 'A clean slate after updates',
-    summary: 'After an update, Settings no longer shows an old error recorded by an earlier version.',
+    tag: 'Room for many tabs',
+    summary: 'Choose what the tab bar does when your tabs do not fit: wrap them, or scroll them on one line. Settings now confirms every change.',
     points: [
+      {
+        title: 'Wrap or scroll',
+        body:
+          'Settings, "When tabs don\'t fit": wrap the tabs, with + and the settings icon kept at the right of the first row, or horizontally scroll them on one line with arrows. On one line the open tab stays in view, a dot on an arrow shows unread mail beyond it, and holding a dragged email over an arrow scrolls to any tab.',
+      },
+      {
+        title: 'Settings says it saved',
+        body:
+          'Every change in Settings shows a short green note, such as "Settings saved" or "Tab added". A change that could not be saved says so in red.',
+      },
       {
         title: 'A clean slate after updates',
         body:

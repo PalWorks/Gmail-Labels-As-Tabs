@@ -74,6 +74,11 @@ const ALL_FAQ_ITEMS: readonly FaqItem[] = [
     since: "1.8.0"
   },
   {
+    question: "What happens when I have more tabs than fit on the bar?",
+    answer: "You choose in Settings, under \"When tabs don't fit\". Wrap the tabs onto more rows, with + and the settings icon kept at the right of the first row, or horizontally scroll them on one line with arrows, a trackpad swipe or Shift + wheel. On one line the open tab stays in view and a dot on an arrow shows unread mail beyond it.",
+    since: "1.12.3"
+  },
+  {
     question: "How do I pin a Gmail search as a tab?",
     answer: "Run the search in Gmail as usual, for example from:accounts@ has:attachment newer_than:30d, then press the + button at the end of the tab bar. The search becomes a tab with its unread count, and clicking it runs the search again live. To rename it or give it a colour, open the tab's menu and choose Edit Tab."
   },
